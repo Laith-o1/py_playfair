@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Result — Playfair</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 30px; }
+    table { border-collapse: collapse; margin-bottom: 12px; }
+    td { padding: 8px 12px; border: 1px solid #ccc; text-align: center; font-weight: bold; }
+    .container { max-width: 900px; margin: auto; }
+    .pair-list { margin: 12px 0; background:#f9f9f9; padding:10px; border-radius:6px; }
+    .big { font-family: monospace; font-size: 18px; background: #efefef; padding: 8px; border-radius:4px; display:inline-block; }
+    a { color: #007bff; text-decoration: none; }
+    .small { color:#666; font-size:13px; }
+    .back { margin-top: 12px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Playfair — {{ mode|capitalize }} Result</h1>
+
+    <h3>Keyword</h3>
+    <div class="small">{{ keyword|upper }}</div>
+
+    <h3>Key Matrix (5×5)</h3>
+    <table>
+      {% for row in matrix %}
+        <tr>
+          {% for cell in row %}
+            <td>{{ cell }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Input</h3>
+    <div class="small">{{ input_text }}</div>
+
+    <h3>{{ 'Ciphertext' if mode=='encrypt' else 'Plaintext' }}</h3>
+    <div class="big">{{ output_text }}</div>
+
+    <h3>Digraphs / Pairs</h3>
+    <div class="pair-list">
+      <strong>Original pairs:</strong><br/>
+      {% for a,b in digraphs %}
+        {{ a }}{{ b }}{% if not loop.last %} , {% endif %}
+      {% endfor %}
+      <br/><br/>
+      <strong>Result pairs:</strong><br/>
+      {% for a,b in pairs %}
+        {{ a }}{{ b }}{% if not loop.last %} , {% endif %}
+      {% endfor %}
+    </div>
+
+    <a class="back" href="{{ url_for('index') }}">← Back</a>
+  </div>
+</body>
+</html>

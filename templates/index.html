@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Playfair Cipher — Classic (5x5)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 40px; }
+    textarea { width: 100%; height: 120px; }
+    input[type=text] { width: 100%; padding: 8px; }
+    .btn { padding: 8px 12px; margin-right: 8px; }
+    .error { color: red; margin-bottom: 12px;}
+    .container { max-width: 800px; margin: auto; }
+    footer { margin-top: 24px; color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Classic Playfair Cipher (5×5)</h1>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+      <label><strong>Keyword (letters only)</strong></label>
+      <input type="text" name="keyword" value="{{ keyword|default('SECURITY') }}" placeholder="Enter keyword..." required>
+
+      <label style="margin-top:12px;"><strong>Text</strong></label>
+      <textarea name="text" placeholder="Enter plaintext (for encrypt) or ciphertext (for decrypt)">{{ text|default('HELLO WORLD') }}</textarea>
+
+      <div style="margin-top:8px;">
+        <label><input type="radio" name="mode" value="encrypt" checked> Encrypt</label>
+        <label style="margin-left:10px;"><input type="radio" name="mode" value="decrypt"> Decrypt</label>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button class="btn" type="submit">Go</button>
+        <button class="btn" type="reset">Reset</button>
+      </div>
+    </form>
+
+    <footer>
+      <p>Classic settings: 5×5 matrix, I/J merged, filler = X, uppercase-only.</p>
+    </footer>
+  </div>
+</body>
+</html>
